@@ -23,17 +23,21 @@ while rodando:
                         preco = 15.00
                     elif idade >= 18:
                         print("Pessoas acima de 18 anos pagam 40.00, Alunos da UEFS pagam 20.00")
-                        aluno = input()
                         try:
-                            valor_pago = float(input('Valor pago:'))
+                            aluno = input('Você é um aluno da UEFS?[S/N]:').upper()
+                            if aluno == 'S':
+                                try:
+                                    matricula = int(input(""))
+                            try:
+                                valor_pago = float(input('Valor pago:'))
 
-                            if valor_pago >= preco:
-                                troco = valor_pago - preco
-                                print(f'Troco de: R${troco:.2f}')
-                                total_arrecado += preco
+                                if valor_pago >= preco:
+                                    troco = valor_pago - preco
+                                    print(f'Troco de: R${troco:.2f}')
+                                    total_arrecado += preco
 
-                            elif valor_pago < preco:
-                                restante = preco - valor_pago
+                                elif valor_pago < preco:
+                                    restante = preco - valor_pago
 
 
 
