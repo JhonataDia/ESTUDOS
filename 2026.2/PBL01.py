@@ -4,7 +4,8 @@ rodando = True
 while rodando:
     print('\n=== BEM VINDO AO CUCA ===')
     print('[1] - VENDER INGRESSO')
-    print('[2] - SAIR DO PROGRAMA')
+    print('[2] - CALCULAR PREMIAÇÃO')
+    print('[3] - SAIR DO PROGRAMA')
     try:
         opcao = int(input('\n SELECIONE UMA OPÇÃO:'))
         if opcao == 1:
@@ -18,6 +19,9 @@ while rodando:
                     print(f"lotação {i}/{lotacao}")
                     try:
                         idade = int(input("\nInsira a idade:"))
+                    except ValueError:
+                        print('Idade inválida, insira um número inteiro positivo')
+                        continue
 
                         if idade <= 9:
                             print('Crianças até 9 anos não pagam')
@@ -28,7 +32,7 @@ while rodando:
                             preco = 15.00
                         else:
                             print("Pessoas acima de 18 anos pagam R$40.00(Alunos da UEFS pagam R$20.00)")
-                            aluno = input("Você é aluno da UEFS?[S/N]:").strip().upper()
+                            aluno = input('Você é aluno da UEFS?[S/N]:').strip().upper()
                             if aluno == 'S':
                                 verificar = True
                                 while verificar:
@@ -43,8 +47,29 @@ while rodando:
                                 preco = 20.00
                             else:
                                 preco = 40.00
-                    except ValueError:
-                        print('Idade inválida, insira um número inteiro positivo')
+                            if preco == 0.0:
+                                print('Ingresso Gratuito emitido')
+                            else:
+                                pago_com_sucesso = False
+                                restante = preco
+
+                                while not pago_com_sucesso:
+                                    try:
+                                        valor_pago = float(input(f'Valor À ser pago:R${restante:.2f}:R$ '))
+                                        if valor_pago >= restante:
+                                            troco = valor_pago - restante
+                                            if troco > 0:
+                                                print(f'Troco de R${troco:.2f}')
+                                            print('Pagamento concluido com sucesso')
+                                            total_arrecado += preco
+                                            pago_com_sucesso = True
+                                        else:
+                                            restante -= valor_pago
+                                            print(f'valor insuficiente! faltam R$`{restante:.2f}')
+                                    except ValueError:
+                                        print('Por favor digite um valor número válido')
+                
+                    
 
 
 
