@@ -96,7 +96,20 @@ while rodar:
                   print("Matrícula inválida.")
 
         elif opcao==2:
-           break
+           pessoas_pagantes=0
+           valor_arrecadado2=0
+           valor_arrecadado3=0
+           valor_arrecadado3=0
+           valor_arrecadado4=0
+           pessoas_total=0
+           valor_total_arrecadado=0
+           print("=== REINICIANDO DIA DO EVENTO ===")
+           lotaçao_max= int(input("\nDigite a quantidade máxima de pessoas que o evento suportará hoje: "))
+           continue
+           if pessoas_total==lotaçao_max or codigo_encerramento =="4thmjw94":
+             rodar=False
+             
+
         else:
           codigo_encerramento=input("Se deseja encerrar o sistema digite o código de encerramento: ")
           if codigo_encerramento == "4thmjw94":
@@ -108,9 +121,9 @@ while rodar:
     if pessoas_total==lotaçao_max or codigo_encerramento=="4thmjw94":
      rodar=False
      
-     valor_arrecadado2+valor_arrecadado4+valor_arrecadado3
+     valor_total_arrecadado=valor_arrecadado2+valor_arrecadado4+valor_arrecadado3
 
-     if valor_total_arrecadado<=300:
+    if valor_total_arrecadado<=300:
       premiação=valor_total_arrecadado*10/100
 
     elif 300.01<=valor_total_arrecadado<=700:
